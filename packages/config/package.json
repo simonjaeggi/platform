@@ -1,7 +1,7 @@
 {
-  "name": "@jaeggisimon/config",
+  "name": "@bottomstearablesesameremover/config",
   "version": "0.0.0",
-  "description": "Shared TypeScript and Biome settings for jaeggisimon apps and packages.",
+  "description": "Shared TypeScript and Biome settings for apps and packages.",
   "license": "MIT",
   "type": "module",
   "repository": {

@@ -7,14 +7,14 @@
   "packageRules": [
     {
       "description": "Our own packages: one PR, no waiting",
-      "matchPackageNames": ["@jaeggisimon/**"],
-      "groupName": "jaeggisimon packages",
+      "matchPackageNames": ["@bottomstearablesesameremover/**"],
+      "groupName": "own packages",
       "minimumReleaseAge": null
     },
     {
       "description": "Minor and patch updates of everything else, grouped weekly",
       "matchUpdateTypes": ["minor", "patch"],
-      "excludePackageNames": ["@jaeggisimon/**"],
+      "excludePackageNames": ["@bottomstearablesesameremover/**"],
       "groupName": "dependencies (non-major)",
       "schedule": ["before 6am on monday"]
     }

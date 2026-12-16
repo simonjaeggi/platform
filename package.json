@@ -1,7 +1,7 @@
 {
   "name": "platform",
   "private": true,
-  "description": "Shared packages (@jaeggisimon/*) for all apps: config, ui, tokens, auth, api-kit, db.",
+  "description": "Shared packages (@bottomstearablesesameremover/*) for all apps: config, ui, tokens, auth, api-kit, db.",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
@@ -21,7 +21,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@changesets/changelog-github": "catalog:",
     "@changesets/cli": "catalog:",
     "@types/node": "catalog:",
     "turbo": "catalog:",

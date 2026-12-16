@@ -1,15 +1,15 @@
 # platform
 
-Shared packages for all jaeggisimon apps, published publicly on npm as `@jaeggisimon/*`.
+Shared packages for all the apps, published publicly on npm as `@bottomstearablesesameremover/*`.
 
-| Package                | What it is                                                          |
-| ---------------------- | ------------------------------------------------------------------- |
-| `@jaeggisimon/config`  | TypeScript and Biome settings                                       |
-| `@jaeggisimon/ui`      | shadcn components, app shell, token mapping _(planned)_             |
-| `@jaeggisimon/tokens`  | Design's palettes as CSS _(planned)_                                |
-| `@jaeggisimon/auth`    | Better Auth + ZITADEL _(planned)_                                   |
-| `@jaeggisimon/api-kit` | Hono + zod-openapi app, errors, common schemas, v1 docs _(planned)_ |
-| `@jaeggisimon/db`      | Drizzle client, row-level security helper _(planned)_               |
+| Package                                 | What it is                                                          |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| `@bottomstearablesesameremover/config`  | TypeScript and Biome settings                                       |
+| `@bottomstearablesesameremover/ui`      | shadcn components, app shell, token mapping _(planned)_             |
+| `@bottomstearablesesameremover/tokens`  | Design's palettes as CSS _(planned)_                                |
+| `@bottomstearablesesameremover/auth`    | Better Auth + ZITADEL _(planned)_                                   |
+| `@bottomstearablesesameremover/api-kit` | Hono + zod-openapi app, errors, common schemas, v1 docs _(planned)_ |
+| `@bottomstearablesesameremover/db`      | Drizzle client, row-level security helper _(planned)_               |
 
 Also here: the reusable app CI (`.github/workflows/app.yml`), the shared Renovate preset (`default.json`), how the
 stack was chosen (`STACK-DECISIONS.md`) and the migration checklist (`MIGRATION.md`).
@@ -18,12 +18,12 @@ stack was chosen (`STACK-DECISIONS.md`) and the migration checklist (`MIGRATION.
 
 ```jsonc
 // tsconfig.json (server code: tsconfig.node.json; a published package: tsconfig.library.json)
-{ "extends": "@jaeggisimon/config/tsconfig.vite.json", "include": ["src"] }
+{ "extends": "@bottomstearablesesameremover/config/tsconfig.vite.json", "include": ["src"] }
 ```
 
 ```jsonc
 // biome.json
-{ "extends": ["@jaeggisimon/config/biome"] }
+{ "extends": ["@bottomstearablesesameremover/config/biome"] }
 ```
 
 ## Working here

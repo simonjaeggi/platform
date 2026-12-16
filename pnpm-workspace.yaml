@@ -6,7 +6,6 @@ packages:
 # so an app on a mismatched version gets an error at install.
 catalog:
   "@biomejs/biome": ^2.6.11
-  "@changesets/changelog-github": ^2.0.1
   "@changesets/cli": ^3.2.0
   "@types/node": ^26.6.12
   turbo: ^2.11.0

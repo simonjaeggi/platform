@@ -8,7 +8,7 @@ Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
 ## Decisions
 
 - [x] Separate repos per app, not a monorepo (collaborator access is per repo)
-- [x] Shared code in `simonjaeggi/platform`, published as `@jaeggisimon/*` with Changesets
+- [x] Shared code in `simonjaeggi/platform`, published as `@bottomstearablesesameremover/*` with Changesets
 - [x] New apps start from a GitHub template repo `simonjaeggi/app-template`
 - [x] No own shadcn registry (overkill); `ui` is a normal package
 - [x] Drizzle everywhere, on `pg`, Better Auth through `drizzleAdapter` (one pool)
@@ -17,7 +17,7 @@ Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
 - [x] Public contract only under `/api/v1`, internal routes unversioned
 - [x] Remove `MULTI_USER_PROJECT` from Tasks during its move
 - [x] finance-genui: ignored for now
-- [x] Packages published publicly on npm (no tokens needed to install); scope `@jaeggisimon` needs an npm org
+- [x] Packages published publicly on npm (no tokens needed to install) under the existing npm account's scope `@bottomstearablesesameremover`
 - [x] TypeScript: current version (TS 7) wherever the tooling supports it; fall back per package only where it doesn't
 - [x] Frontend: Vite SPA + TanStack Router everywhere, Next dropped (89 vs Next 68 in STACK-DECISIONS.md)
 - [x] Runtime Node 26 LTS (tie with Bun), package manager pnpm, lint/format Biome, tests Vitest
@@ -36,7 +36,7 @@ Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
 | DB          | Postgres (Neon), Drizzle on `pg`, drizzle-kit migrations as a deploy step, Neon branch per Vercel preview           |
 | Auth        | Better Auth + ZITADEL (`genericOAuth`), emailed codes in development, bearer introspection for v1                   |
 | UI          | Tailwind 4 + shadcn (new-york, Radix, lucide), charts via shadcn charts (recharts 3), effects in `ui/effects`       |
-| Tokens      | from Design, committed copy in `@jaeggisimon/tokens`, refreshed by script                                           |
+| Tokens      | from Design, committed copy in `@bottomstearablesesameremover/tokens`, refreshed by script                          |
 | Client data | TanStack Query; Hono `hc` inside an app, `openapi-fetch` + `openapi-typescript` between apps                        |
 | PWA         | `vite-plugin-pwa`                                                                                                   |
 | Forms       | react-hook-form + `zodResolver`, same schemas as the API                                                            |
@@ -65,17 +65,17 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 ## Phase 1 — platform repo and template
 
 - [x] Decide public npm vs GitHub Packages → public npm
-- [ ] You: create the npm org `jaeggisimon` (npmjs.com → Add organization, free for public packages) and set up trusted publishing for the platform repo
+- [ ] You: set up trusted publishing on npm for the platform repo (once it's on GitHub)
 - [x] Local repo `~/temp/platform`: pnpm 12 workspace with catalog, Turborepo, Changesets (public access), Node 26 (`.nvmrc`, `engines`), `minimumReleaseAge` 1 day
-- [x] `@jaeggisimon/config`: `tsconfig.base/node/library/vite.json`, `biome.shared.json`; fixtures in `test/` type-check under TS 7
+- [x] `@bottomstearablesesameremover/config`: `tsconfig.base/node/library/vite.json`, `biome.shared.json`; fixtures in `test/` type-check under TS 7
 - [x] TS 7.0.2 everywhere so far, no fallback needed
 - [x] Reusable workflow `.github/workflows/app.yml` (Biome, typecheck, test, build; spec up to date; oasdiff on PRs)
 - [x] Platform's own `ci.yml` and `release.yml` (Changesets → npm with provenance)
-- [x] Renovate preset `default.json` (`@jaeggisimon/*` grouped, others weekly, 3-day minimum age)
+- [x] Renovate preset `default.json` (`@bottomstearablesesameremover/*` grouped, others weekly, 3-day minimum age)
 - [x] Commit this file, STACK-DECISIONS.md and `scripts/score.mjs` (local commit)
 - [ ] You: pick a license for the public packages (MIT is assumed in package.json)
 - [ ] Create the GitHub repo `simonjaeggi/platform` and push
-- [ ] First release of `@jaeggisimon/config`; check that trusted publishing works through `changeset publish` (pnpm), otherwise fall back to an `NPM_TOKEN` secret
+- [ ] First release of `@bottomstearablesesameremover/config`; check that trusted publishing works through `changeset publish` (pnpm), otherwise fall back to an `NPM_TOKEN` secret
 - [ ] Install the Renovate GitHub app for the app repos
 - [ ] Create `simonjaeggi/app-template` with the layout above, CI call, root `CLAUDE.md`
 
