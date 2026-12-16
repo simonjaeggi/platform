@@ -79,7 +79,7 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [x] You: publish 0.1.0 once by hand (npm only allows trusted publishing for packages that already exist)
 - [x] You: on npmjs.com, package settings → Trusted publisher: GitHub Actions, `simonjaeggi/platform`, workflow `release.yml`
 - [x] Push the 0.1.0 commit; later releases come from CI with provenance (Release green)
-- [ ] Install the Renovate GitHub app for the app repos
+- [x] Install the Renovate GitHub app (platform, app-template; each app is added when it is migrated)
 - [x] Build `~/temp/app-template` (local commit ec398c4): notes example on every layer, tests, CI call, `CLAUDE.md`;
       checked: typecheck, Biome, 8 tests, dev in the browser, production server against Postgres, Vercel function handler
 - [x] Push it as the GitHub template repo `simonjaeggi/app-template` (CI green)
