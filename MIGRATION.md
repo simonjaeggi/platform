@@ -74,11 +74,11 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [x] Renovate preset `default.json` (`@bottomstearablesesameremover/*` grouped, others weekly, 3-day minimum age)
 - [x] Commit this file, STACK-DECISIONS.md and `scripts/score.mjs` (local commit)
 - [ ] You: pick a license for the public packages (MIT is assumed in package.json)
-- [x] Create the public GitHub repo `simonjaeggi/platform` and push (CI green; Release fails until the first publish)
+- [x] Create the public GitHub repo `simonjaeggi/platform` and push
 - [x] Prepare `@bottomstearablesesameremover/config@0.1.0` (changeset, changelog; Changesets' own formatter off because it calls Biome by the wrong name, Biome runs after `changeset version` instead)
-- [ ] You: publish 0.1.0 once by hand (npm only allows trusted publishing for packages that already exist)
-- [ ] You: on npmjs.com, package settings → Trusted publisher: GitHub Actions, `simonjaeggi/platform`, workflow `release.yml`
-- [ ] Push the 0.1.0 commit; later releases come from CI with provenance
+- [x] You: publish 0.1.0 once by hand (npm only allows trusted publishing for packages that already exist)
+- [x] You: on npmjs.com, package settings → Trusted publisher: GitHub Actions, `simonjaeggi/platform`, workflow `release.yml`
+- [x] Push the 0.1.0 commit; later releases come from CI with provenance (Release green)
 - [ ] Install the Renovate GitHub app for the app repos
 - [ ] Create `simonjaeggi/app-template` with the layout above, CI call, root `CLAUDE.md`
 
