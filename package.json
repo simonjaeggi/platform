@@ -15,7 +15,7 @@
     "format": "biome check --write .",
     "check": "biome ci . && turbo run typecheck test build",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && biome format --write .",
     "release": "turbo run build && changeset publish",
     "score": "node scripts/score.mjs"
   },
