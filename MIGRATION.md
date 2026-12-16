@@ -22,7 +22,7 @@ Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
 - [x] Frontend: Vite SPA + TanStack Router everywhere, Next dropped (89 vs Next 68 in STACK-DECISIONS.md)
 - [x] Runtime Node 26 LTS (tie with Bun), package manager pnpm, lint/format Biome, tests Vitest
 - [x] SourceCheck: already Vite; moves to Hono for its API and TanStack Router if it grows past one page
-- [ ] timeline: merge timeline-frontend + timeline-backend into one repo (Vite app + Hono API) — default: yes
+- [x] timeline: merge timeline-frontend + timeline-backend into one repo (Vite app + Hono API)
 
 ## Target stack
 
