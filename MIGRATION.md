@@ -90,7 +90,9 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [ ] `auth`: merge Collaborate's and Tasks' `auth.ts` / `signin.ts` / `oidc.ts` into `createAuth()`; Collaborate's `api-auth.ts` (bearer introspection)
 - [ ] `ui`: shadcn components (Collaborate = SourceCheck versions), fold in Tasks' Button/Badge variants, Shell/PageHeader/Panel, token mapping CSS, `effects/` (border-beam, spotlight, animated-shiny-text)
 - [ ] `tokens`: committed palette CSS + `tokens:pull` from Design's v1 API
-- [ ] `api-kit`: `createApp()`, common schemas from Collaborate's `schemas.ts`, `{ error, issues }` + zod default hook, v1 router + Scalar docs, CORS, rate limit, request id, env schema helper (from timeline's `env-validation.ts`)
+- [~] `api-kit`: `createApp()`, common schemas from Collaborate's `schemas.ts`, `{ error, issues }` + zod default hook, v1 router + Scalar docs, CORS, rate limit, request id, env schema helper (from timeline's `env-validation.ts`)
+  - [x] Package with 19 tests; the template uses it (tested from a packed tarball, against Postgres)
+  - [ ] You: publish 0.1.0 by hand, set its trusted publisher; then push, and switch the template to `^0.1.0`
 - [ ] `db`: Drizzle client on `pg` with `attachDatabasePool`, `withUser()` RLS helper (from Tasks), soft-delete helpers
 - [ ] First release of all packages
 

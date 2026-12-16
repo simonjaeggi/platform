@@ -1,0 +1,48 @@
+{
+  "name": "@bottomstearablesesameremover/api-kit",
+  "version": "0.1.0",
+  "description": "Hono + zod-openapi building blocks: routers with one error shape, a public versioned API with spec and docs, rate limits, env checks, common schemas.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simonjaeggi/platform.git",
+    "directory": "packages/api-kit"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@scalar/hono-api-reference": "catalog:"
+  },
+  "peerDependencies": {
+    "@hono/zod-openapi": "^1.6.0",
+    "hono": "^5.0.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@bottomstearablesesameremover/config": "workspace:*",
+    "@hono/zod-openapi": "catalog:",
+    "@types/node": "catalog:",
+    "hono": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}
