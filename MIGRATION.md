@@ -73,7 +73,8 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [x] Platform's own `ci.yml` and `release.yml` (Changesets → npm with provenance)
 - [x] Renovate preset `default.json` (`@bottomstearablesesameremover/*` grouped, others weekly, 3-day minimum age)
 - [x] Commit this file, STACK-DECISIONS.md and `scripts/score.mjs` (local commit)
-- [ ] You: pick a license for the public packages (MIT is assumed in package.json)
+- [x] Licenses: MIT for platform and its packages, MIT-0 for app-template (copies need no notice); copyright
+      holder `bottomstearablesesameremover`. config 0.1.1 ships the LICENSE file (changeset)
 - [x] Create the public GitHub repo `simonjaeggi/platform` and push
 - [x] Prepare `@bottomstearablesesameremover/config@0.1.0` (changeset, changelog; Changesets' own formatter off because it calls Biome by the wrong name, Biome runs after `changeset version` instead)
 - [x] You: publish 0.1.0 once by hand (npm only allows trusted publishing for packages that already exist)
@@ -83,7 +84,6 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [x] Build `~/temp/app-template` (local commit ec398c4): notes example on every layer, tests, CI call, `CLAUDE.md`;
       checked: typecheck, Biome, 8 tests, dev in the browser, production server against Postgres, Vercel function handler
 - [x] Push it as the GitHub template repo `simonjaeggi/app-template` (CI green)
-- [ ] First Vercel deploy of the template (the `.vercel/output` path is only tested locally)
 
 ## Phase 2 — shared packages
 
@@ -106,6 +106,8 @@ Per app: shared auth + ui → Hono API, routes moved one by one with request and
 - [ ] Next → Vite + TanStack Router; the two public palette pages get their meta/OG tags from Hono
 - [ ] Drizzle, shared auth (keep passkeys)
 - [ ] Template layout, CI
+- [ ] First Vercel deploy of the template's `.vercel/output` setup (routing, `nodejs26.x`, function handler; only
+      tested locally so far) with Neon; fix anything in app-template too
 
 ### timeline
 
