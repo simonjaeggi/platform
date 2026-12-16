@@ -80,7 +80,10 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [x] You: on npmjs.com, package settings → Trusted publisher: GitHub Actions, `simonjaeggi/platform`, workflow `release.yml`
 - [x] Push the 0.1.0 commit; later releases come from CI with provenance (Release green)
 - [ ] Install the Renovate GitHub app for the app repos
-- [ ] Create `simonjaeggi/app-template` with the layout above, CI call, root `CLAUDE.md`
+- [x] Build `~/temp/app-template` (local commit ec398c4): notes example on every layer, tests, CI call, `CLAUDE.md`;
+      checked: typecheck, Biome, 8 tests, dev in the browser, production server against Postgres, Vercel function handler
+- [ ] Push it as the GitHub template repo `simonjaeggi/app-template`
+- [ ] First Vercel deploy of the template (the `.vercel/output` path is only tested locally)
 
 ## Phase 2 — shared packages
 
