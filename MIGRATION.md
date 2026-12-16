@@ -1,0 +1,146 @@
+# Migration to one shared stack
+
+Goal: every app on the same stack and layout, with shared code in published packages instead of copies that drift.
+Separate repos per app (so a collaborator can get one app without the rest), shared code in `simonjaeggi/platform`.
+
+Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
+
+## Decisions
+
+- [x] Separate repos per app, not a monorepo (collaborator access is per repo)
+- [x] Shared code in `simonjaeggi/platform`, published as `@jaeggisimon/*` with Changesets
+- [x] New apps start from a GitHub template repo `simonjaeggi/app-template`
+- [x] No own shadcn registry (overkill); `ui` is a normal package
+- [x] Drizzle everywhere, on `pg`, Better Auth through `drizzleAdapter` (one pool)
+- [x] Stack chosen by a scored matrix: see STACK-DECISIONS.md
+- [x] API: Hono + `@hono/zod-openapi`, request and response schemas for every route; Hono also serves the built app
+- [x] Public contract only under `/api/v1`, internal routes unversioned
+- [x] Remove `MULTI_USER_PROJECT` from Tasks during its move
+- [x] finance-genui: ignored for now
+- [x] Packages published publicly on npm (no tokens needed to install); scope `@jaeggisimon` needs an npm org
+- [x] TypeScript: current version (TS 7) wherever the tooling supports it; fall back per package only where it doesn't
+- [x] Frontend: Vite SPA + TanStack Router everywhere, Next dropped (89 vs Next 68 in STACK-DECISIONS.md)
+- [x] Runtime Node 26 LTS (tie with Bun), package manager pnpm, lint/format Biome, tests Vitest
+- [x] SourceCheck: already Vite; moves to Hono for its API and TanStack Router if it grows past one page
+- [ ] timeline: merge timeline-frontend + timeline-backend into one repo (Vite app + Hono API) — default: yes
+
+## Target stack
+
+| Concern     | Choice                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| Language    | TypeScript, current version (TS 7) where possible, strict + `noUncheckedIndexedAccess`                              |
+| Runtime     | Node 26 LTS                                                                                                         |
+| App         | Vite + React 19 SPA, TanStack Router                                                                                |
+| API         | Hono + `@hono/zod-openapi`, zod 4, Scalar docs, error shape `{ error, issues }`; serves the built app in production |
+| Env         | zod-validated at startup                                                                                            |
+| DB          | Postgres (Neon), Drizzle on `pg`, drizzle-kit migrations as a deploy step, Neon branch per Vercel preview           |
+| Auth        | Better Auth + ZITADEL (`genericOAuth`), emailed codes in development, bearer introspection for v1                   |
+| UI          | Tailwind 4 + shadcn (new-york, Radix, lucide), charts via shadcn charts (recharts 3), effects in `ui/effects`       |
+| Tokens      | from Design, committed copy in `@jaeggisimon/tokens`, refreshed by script                                           |
+| Client data | TanStack Query; Hono `hc` inside an app, `openapi-fetch` + `openapi-typescript` between apps                        |
+| PWA         | `vite-plugin-pwa`                                                                                                   |
+| Forms       | react-hook-form + `zodResolver`, same schemas as the API                                                            |
+| Tests       | vitest, PGlite for DB tests                                                                                         |
+| Tooling     | pnpm, Biome                                                                                                         |
+| CI          | reusable GitHub workflow from `platform`: typecheck, lint, test, build, oasdiff on v1                               |
+
+## App layout
+
+```
+src/client/routes/              TanStack Router routes (file-based)
+src/client/features/<feature>/  components, query hooks
+src/server/index.ts             Hono app: internal router + /v1 router, spec, docs, static app
+src/server/features/<feature>/  schemas.ts · routes.ts · service.ts · logic.ts
+src/server/db/                  Drizzle schema, migrations
+openapi/v1.json                 committed v1 spec (checked by oasdiff)
+```
+
+## Phase 0 — make everything safe
+
+- [x] Tasks: ignore `.claude/worktrees/` and `concept/ROADMAP.md`, commit `.claude/launch.json`, push (`d6b0fb9`)
+- [x] SourceCheck: typecheck + build, commit code changes and `scripts/check_run.py`, ignore `docs/`, push (`05fdd6e`)
+- [x] timeline-frontend: `git init`, first commit (`b4f1bed`), no remote yet
+- [ ] Decide on stale branches (Collaborate: board, projects-and-members, sessions-and-ui, speed-and-look, tasks, timeline; Tasks: claude/*, multi-user, single-user; timeline-backend: trusted-sources-client-ip; SourceCheck: design-changes)
+
+## Phase 1 — platform repo and template
+
+- [x] Decide public npm vs GitHub Packages → public npm
+- [ ] You: create the npm org `jaeggisimon` (npmjs.com → Add organization, free for public packages) and set up trusted publishing for the platform repo
+- [x] Local repo `~/temp/platform`: pnpm 12 workspace with catalog, Turborepo, Changesets (public access), Node 26 (`.nvmrc`, `engines`), `minimumReleaseAge` 1 day
+- [x] `@jaeggisimon/config`: `tsconfig.base/node/library/vite.json`, `biome.shared.json`; fixtures in `test/` type-check under TS 7
+- [x] TS 7.0.2 everywhere so far, no fallback needed
+- [x] Reusable workflow `.github/workflows/app.yml` (Biome, typecheck, test, build; spec up to date; oasdiff on PRs)
+- [x] Platform's own `ci.yml` and `release.yml` (Changesets → npm with provenance)
+- [x] Renovate preset `default.json` (`@jaeggisimon/*` grouped, others weekly, 3-day minimum age)
+- [x] Commit this file, STACK-DECISIONS.md and `scripts/score.mjs` (local commit)
+- [ ] You: pick a license for the public packages (MIT is assumed in package.json)
+- [ ] Create the GitHub repo `simonjaeggi/platform` and push
+- [ ] First release of `@jaeggisimon/config`; check that trusted publishing works through `changeset publish` (pnpm), otherwise fall back to an `NPM_TOKEN` secret
+- [ ] Install the Renovate GitHub app for the app repos
+- [ ] Create `simonjaeggi/app-template` with the layout above, CI call, root `CLAUDE.md`
+
+## Phase 2 — shared packages
+
+- [ ] `auth`: merge Collaborate's and Tasks' `auth.ts` / `signin.ts` / `oidc.ts` into `createAuth()`; Collaborate's `api-auth.ts` (bearer introspection)
+- [ ] `ui`: shadcn components (Collaborate = SourceCheck versions), fold in Tasks' Button/Badge variants, Shell/PageHeader/Panel, token mapping CSS, `effects/` (border-beam, spotlight, animated-shiny-text)
+- [ ] `tokens`: committed palette CSS + `tokens:pull` from Design's v1 API
+- [ ] `api-kit`: `createApp()`, common schemas from Collaborate's `schemas.ts`, `{ error, issues }` + zod default hook, v1 router + Scalar docs, CORS, rate limit, request id, env schema helper (from timeline's `env-validation.ts`)
+- [ ] `db`: Drizzle client on `pg` with `attachDatabasePool`, `withUser()` RLS helper (from Tasks), soft-delete helpers
+- [ ] First release of all packages
+
+## Phase 3 — move the apps (smallest first)
+
+Per app: shared auth + ui → Hono API, routes moved one by one with request and response schemas → pages to TanStack Router → `drizzle-kit pull` baseline, Better Auth on `drizzleAdapter` (diff schema so sessions survive) → migrations as deploy step + Neon preview branches → TanStack Query → delete local copies → CI from platform.
+
+### design
+
+- [ ] zod for every route (replace hand-written `parsePalette`)
+- [ ] `/api/v1/palettes` and the palette CSS as a versioned, documented contract
+- [ ] Tailwind + `ui`
+- [ ] Next → Vite + TanStack Router; the two public palette pages get their meta/OG tags from Hono
+- [ ] Drizzle, shared auth (keep passkeys)
+- [ ] Template layout, CI
+
+### timeline
+
+- [ ] Merge timeline-frontend and timeline-backend into one repo (history of both)
+- [ ] Backend's Hono app serves API and app; React Router pages → TanStack Router
+- [ ] Drop CORS / cross-site cookie / proxy setup
+- [ ] Google sign-in → ZITADEL via shared auth
+- [ ] Template layout, CI; archive the old repos
+
+### Tasks
+
+- [ ] Check Vercel for projects connected to the repo; disconnect or delete the old single-user project
+- [ ] Remove `MULTI_USER_PROJECT` / `ignoreCommand`
+- [ ] Drizzle with existing RLS (`withUser()` from `db`)
+- [ ] Schemas for `state`, `calendar`, `sources`
+- [ ] Next → Vite + TanStack Router (10 pages); Serwist → `vite-plugin-pwa`; `proxy.ts` → Hono middleware
+- [ ] Template layout, CI
+
+### Collaborate
+
+- [ ] Raw SQL → Drizzle (38 routes)
+- [ ] Home-made cache (`app/data.ts`) → TanStack Query
+- [ ] Routes → Hono one by one; v1 spec generated instead of hand-built `openapi.ts`
+- [ ] Next pages → TanStack Router (18 routes, mostly re-exports of client components)
+- [ ] Remove `@layer legacy` CSS
+- [ ] Template layout, CI
+
+### SourceCheck
+
+- [ ] `ui`, `config`, api-kit schemas; `api/` functions → one Hono app
+- [ ] Add tests for scoring and assessment parsing
+
+## Phase 4 — contracts between apps
+
+- [ ] Each app commits `openapi/v1.json`
+- [ ] oasdiff in CI fails on breaking changes outside a new version
+- [ ] Tasks consumes Collaborate's v1 through a generated `openapi-fetch` client
+- [ ] Apps consume Design's v1 the same way
+
+## Phase 5 — clean up
+
+- [ ] Root `CLAUDE.md` in the template with the shared rules; per-app `CLAUDE.md` trimmed to what's specific
+- [ ] Retire `~/temp/cop-server-nestjs` (stale duplicate of `cop/cop-server-nestjs`)
+- [ ] Archive old GitHub repos that were merged (timeline-backend)

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset. An app's renovate.json: { \"extends\": [\"github>simonjaeggi/platform\"] }",
+  "extends": ["config:recommended", ":semanticCommitsDisabled"],
+  "rangeStrategy": "bump",
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Our own packages: one PR, no waiting",
+      "matchPackageNames": ["@jaeggisimon/**"],
+      "groupName": "jaeggisimon packages",
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Minor and patch updates of everything else, grouped weekly",
+      "matchUpdateTypes": ["minor", "patch"],
+      "excludePackageNames": ["@jaeggisimon/**"],
+      "groupName": "dependencies (non-major)",
+      "schedule": ["before 6am on monday"]
+    }
+  ]
+}

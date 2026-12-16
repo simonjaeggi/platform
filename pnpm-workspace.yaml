@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+
+# One version of each shared dependency for every package here ("catalog:" in package.json).
+# The packages declare the app-facing ones (react, zod, hono, drizzle-orm, better-auth) as peer dependencies,
+# so an app on a mismatched version gets an error at install.
+catalog:
+  "@biomejs/biome": ^2.6.11
+  "@changesets/changelog-github": ^2.0.1
+  "@changesets/cli": ^3.2.0
+  "@types/node": ^26.6.12
+  turbo: ^2.11.0
+  typescript: ^7.0.2
+  vitest: ^5.1.2
+
+# Supply chain: don't install a version published less than a day ago (minutes).
+minimumReleaseAge: 1440

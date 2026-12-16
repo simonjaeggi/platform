@@ -1,0 +1,62 @@
+# Reusable CI for every app. An app's whole workflow:
+#
+#   on: [push, pull_request]
+#   jobs:
+#     ci:
+#       uses: simonjaeggi/platform/.github/workflows/app.yml@main
+#       with:
+#         openapi-spec: openapi/v1.json   # leave out if the app has no public API
+#
+# Expects pnpm, and the scripts typecheck, test and build (each optional). With openapi-spec, the app also needs
+# `openapi:export`, which writes the v1 spec to that path; CI fails if the committed spec is out of date, and on a pull
+# request if the change breaks the public contract (oasdiff). A breaking change belongs in a new version (/api/v2).
+name: App CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: "26"
+      openapi-spec:
+        type: string
+        default: ""
+        description: Path of the committed v1 OpenAPI spec, e.g. openapi/v1.json
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint and format
+        run: pnpm exec biome ci .
+      - run: pnpm run --if-present typecheck
+      - run: pnpm run --if-present test
+      - run: pnpm run --if-present build
+
+      - name: OpenAPI spec is up to date
+        if: inputs.openapi-spec != ''
+        run: |
+          pnpm run openapi:export
+          git diff --exit-code -- "${{ inputs.openapi-spec }}" || { echo "::error::Run pnpm openapi:export and commit the spec."; exit 1; }
+
+      - name: No breaking change to the public API
+        if: inputs.openapi-spec != '' && github.event_name == 'pull_request'
+        run: |
+          mkdir -p /tmp/base
+          if ! git show "origin/${{ github.base_ref }}:${{ inputs.openapi-spec }}" > /tmp/base/spec.json 2>/dev/null; then
+            echo "No spec on ${{ github.base_ref }} yet, nothing to compare."; exit 0
+          fi
+          docker run --rm -v /tmp/base:/base -v "$PWD":/head tufin/oasdiff \
+            breaking /base/spec.json "/head/${{ inputs.openapi-spec }}" --fail-on ERR

@@ -1,0 +1,34 @@
+{
+  "name": "@jaeggisimon/config",
+  "version": "0.0.0",
+  "description": "Shared TypeScript and Biome settings for jaeggisimon apps and packages.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simonjaeggi/platform.git",
+    "directory": "packages/config"
+  },
+  "files": [
+    "tsconfig.*.json",
+    "biome.shared.json"
+  ],
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.node.json": "./tsconfig.node.json",
+    "./tsconfig.library.json": "./tsconfig.library.json",
+    "./tsconfig.vite.json": "./tsconfig.vite.json",
+    "./biome": "./biome.shared.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "typecheck": "tsc -p test/tsconfig.node.json && tsc -p test/tsconfig.vite.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}
