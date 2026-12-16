@@ -82,7 +82,7 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [ ] Install the Renovate GitHub app for the app repos
 - [x] Build `~/temp/app-template` (local commit ec398c4): notes example on every layer, tests, CI call, `CLAUDE.md`;
       checked: typecheck, Biome, 8 tests, dev in the browser, production server against Postgres, Vercel function handler
-- [ ] Push it as the GitHub template repo `simonjaeggi/app-template`
+- [x] Push it as the GitHub template repo `simonjaeggi/app-template` (CI green)
 - [ ] First Vercel deploy of the template (the `.vercel/output` path is only tested locally)
 
 ## Phase 2 — shared packages
