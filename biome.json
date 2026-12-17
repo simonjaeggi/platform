@@ -1,5 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "extends": ["./packages/config/biome.shared.json"],
-  "files": { "includes": ["!.changeset/*.md"] }
+  "files": {
+    "includes": ["!.changeset/*.md", "!packages/tokens/palettes.css"]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }

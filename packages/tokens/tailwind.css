@@ -1,0 +1,20 @@
+/*
+ * Tailwind classes for the tokens: bg-bg, text-ink, text-muted, border-line, bg-field, bg-hover, text-red, bg-purple,
+ * text-on-purple, … Import after "tailwindcss" and palettes.css. Components use these, never hex colours.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-field: var(--field);
+  --color-red: var(--red);
+  --color-purple: var(--purple);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-on-red: var(--on-red);
+  --color-on-purple: var(--on-purple);
+  --color-on-amber: var(--on-amber);
+}

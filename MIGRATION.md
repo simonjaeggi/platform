@@ -90,6 +90,10 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [ ] `auth`: merge Collaborate's and Tasks' `auth.ts` / `signin.ts` / `oidc.ts` into `createAuth()`; Collaborate's `api-auth.ts` (bearer introspection)
 - [ ] `ui`: shadcn components (Collaborate = SourceCheck versions), fold in Tasks' Button/Badge variants, Shell/PageHeader/Panel, token mapping CSS, `effects/` (border-beam, spotlight, animated-shiny-text)
 - [ ] `tokens`: committed palette CSS + `tokens:pull` from Design's v1 API
+  - [x] Package with 9 tests: `palettes.css` (rules identical to Design's), `tailwind.css`, data, `themeScript()` (the
+        one Tasks and Collaborate each had); the template uses it (tested from a packed tarball, light/dark/switching)
+  - [ ] 0.1.0 published (by hand, then approved), trusted publisher set; template on `^0.1.0`
+  - Pulls from Design's current `/api/palettes`; point `scripts/pull.ts` at `/api/v1/…` when Design moves there
 - [x] `api-kit`: `createApp()`, common schemas from Collaborate's `schemas.ts`, `{ error, issues }` + zod default hook, v1 router + Scalar docs, CORS, rate limit, request id, env schema helper (from timeline's `env-validation.ts`)
   - [x] Package with 19 tests; the template uses it (tested from a packed tarball, against Postgres)
   - [x] 0.1.0 published (by hand, then approved: npm stages a first publish until you confirm it); template on
@@ -108,7 +112,7 @@ Per app: shared auth + ui → Hono API, routes moved one by one with request and
 ### design
 
 - [ ] zod for every route (replace hand-written `parsePalette`)
-- [ ] `/api/v1/palettes` and the palette CSS as a versioned, documented contract
+- [ ] `/api/v1/palettes` and the palette CSS as a versioned, documented contract (then point `tokens`' `scripts/pull.ts` there)
 - [ ] Tailwind + `ui`
 - [ ] Next → Vite + TanStack Router; the two public palette pages get their meta/OG tags from Hono
 - [ ] Drizzle, shared auth (keep passkeys)

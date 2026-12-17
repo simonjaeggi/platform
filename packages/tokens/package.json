@@ -1,0 +1,43 @@
+{
+  "name": "@bottomstearablesesameremover/tokens",
+  "version": "0.1.0",
+  "description": "The shared colour palettes as CSS variables (light and dark), Tailwind classes for them, their values as data, and the script that applies the saved choice before first paint.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simonjaeggi/platform.git",
+    "directory": "packages/tokens"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "palettes.css",
+    "tailwind.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./palettes.css": "./palettes.css",
+    "./tailwind.css": "./tailwind.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "pull": "node scripts/pull.ts"
+  },
+  "devDependencies": {
+    "@bottomstearablesesameremover/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}

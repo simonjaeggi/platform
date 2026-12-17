@@ -17,7 +17,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version && biome format --write .",
     "release": "turbo run build && changeset publish",
-    "score": "node scripts/score.mjs"
+    "score": "node scripts/score.mjs",
+    "tokens:pull": "pnpm --filter @bottomstearablesesameremover/tokens pull && biome format --write packages/tokens"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
