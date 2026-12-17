@@ -1,6 +1,6 @@
 {
   "name": "@bottomstearablesesameremover/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The shared colour palettes as CSS variables (light and dark), Tailwind classes and shadcn/ui names for them, their values as data, and the script that applies the saved choice before first paint.",
   "license": "MIT",
   "type": "module",
