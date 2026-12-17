@@ -10,7 +10,7 @@ Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
 - [x] Separate repos per app, not a monorepo (collaborator access is per repo)
 - [x] Shared code in `simonjaeggi/platform`, published as `@bottomstearablesesameremover/*` with Changesets
 - [x] New apps start from a GitHub template repo `simonjaeggi/app-template`
-- [x] No own shadcn registry (overkill); `ui` is a normal package
+- [x] No own shadcn registry (overkill), and no `ui` package: shadcn components stay copied in each app (`shadcn add`), as shadcn intends; only the colour mapping is shared (`tokens/shadcn.css`)
 - [x] Drizzle everywhere, on `pg`, Better Auth through `drizzleAdapter` (one pool)
 - [x] Stack chosen by a scored matrix: see STACK-DECISIONS.md
 - [x] API: Hono + `@hono/zod-openapi`, request and response schemas for every route; Hono also serves the built app
@@ -26,23 +26,23 @@ Legend: `[x]` done · `[ ]` open · `[~]` in progress · `[-]` dropped
 
 ## Target stack
 
-| Concern     | Choice                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| Language    | TypeScript, current version (TS 7) where possible, strict + `noUncheckedIndexedAccess`                              |
-| Runtime     | Node 26 LTS                                                                                                         |
-| App         | Vite + React 19 SPA, TanStack Router                                                                                |
-| API         | Hono + `@hono/zod-openapi`, zod 4, Scalar docs, error shape `{ error, issues }`; serves the built app in production |
-| Env         | zod-validated at startup                                                                                            |
-| DB          | Postgres (Neon), Drizzle on `pg`, drizzle-kit migrations as a deploy step, Neon branch per Vercel preview           |
-| Auth        | Better Auth + ZITADEL (`genericOAuth`), emailed codes in development, bearer introspection for v1                   |
-| UI          | Tailwind 4 + shadcn (new-york, Radix, lucide), charts via shadcn charts (recharts 3), effects in `ui/effects`       |
-| Tokens      | from Design, committed copy in `@bottomstearablesesameremover/tokens`, refreshed by script                          |
-| Client data | TanStack Query; Hono `hc` inside an app, `openapi-fetch` + `openapi-typescript` between apps                        |
-| PWA         | `vite-plugin-pwa`                                                                                                   |
-| Forms       | react-hook-form + `zodResolver`, same schemas as the API                                                            |
-| Tests       | vitest, PGlite for DB tests                                                                                         |
-| Tooling     | pnpm, Biome                                                                                                         |
-| CI          | reusable GitHub workflow from `platform`: typecheck, lint, test, build, oasdiff on v1                               |
+| Concern     | Choice                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Language    | TypeScript, current version (TS 7) where possible, strict + `noUncheckedIndexedAccess`                                   |
+| Runtime     | Node 26 LTS                                                                                                              |
+| App         | Vite + React 19 SPA, TanStack Router                                                                                     |
+| API         | Hono + `@hono/zod-openapi`, zod 4, Scalar docs, error shape `{ error, issues }`; serves the built app in production      |
+| Env         | zod-validated at startup                                                                                                 |
+| DB          | Postgres (Neon), Drizzle on `pg`, drizzle-kit migrations as a deploy step, Neon branch per Vercel preview                |
+| Auth        | Better Auth + ZITADEL (`genericOAuth`), emailed codes in development, bearer introspection for v1                        |
+| UI          | Tailwind 4 + shadcn (new-york, Radix, lucide), charts via shadcn charts (recharts 3), effects stay in the app using them |
+| Tokens      | from Design, committed copy in `@bottomstearablesesameremover/tokens`, refreshed by script                               |
+| Client data | TanStack Query; Hono `hc` inside an app, `openapi-fetch` + `openapi-typescript` between apps                             |
+| PWA         | `vite-plugin-pwa`                                                                                                        |
+| Forms       | react-hook-form + `zodResolver`, same schemas as the API                                                                 |
+| Tests       | vitest, PGlite for DB tests                                                                                              |
+| Tooling     | pnpm, Biome                                                                                                              |
+| CI          | reusable GitHub workflow from `platform`: typecheck, lint, test, build, oasdiff on v1                                    |
 
 ## App layout
 
@@ -88,7 +88,7 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 ## Phase 2 — shared packages
 
 - [ ] `auth`: merge Collaborate's and Tasks' `auth.ts` / `signin.ts` / `oidc.ts` into `createAuth()`; Collaborate's `api-auth.ts` (bearer introspection)
-- [ ] `ui`: shadcn components (Collaborate = SourceCheck versions), fold in Tasks' Button/Badge variants, Shell/PageHeader/Panel, token mapping CSS, `effects/` (border-beam, spotlight, animated-shiny-text)
+- [ ] `tokens/shadcn.css`: palette → shadcn variables (`--background`, `--primary`, …, from Collaborate's `globals.css`); template gets `components.json` so `shadcn add` works there
 - [x] `tokens`: committed palette CSS + `tokens:pull` from Design's v1 API
   - [x] Package with 9 tests: `palettes.css` (rules identical to Design's), `tailwind.css`, data, `themeScript()` (the
         one Tasks and Collaborate each had); the template uses it (tested from a packed tarball, light/dark/switching)
@@ -107,13 +107,13 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 
 ## Phase 3 — move the apps (smallest first)
 
-Per app: shared auth + ui → Hono API, routes moved one by one with request and response schemas → pages to TanStack Router → `drizzle-kit pull` baseline, Better Auth on `drizzleAdapter` (diff schema so sessions survive) → migrations as deploy step + Neon preview branches → TanStack Query → delete local copies → CI from platform.
+Per app: shared auth + `tokens` (shadcn components stay in the app) → Hono API, routes moved one by one with request and response schemas → pages to TanStack Router → `drizzle-kit pull` baseline, Better Auth on `drizzleAdapter` (diff schema so sessions survive) → migrations as deploy step + Neon preview branches → TanStack Query → delete local copies → CI from platform.
 
 ### design
 
 - [ ] zod for every route (replace hand-written `parsePalette`)
 - [ ] `/api/v1/palettes` and the palette CSS as a versioned, documented contract (then point `tokens`' `scripts/pull.ts` there)
-- [ ] Tailwind + `ui`
+- [ ] Tailwind + `tokens` (+ shadcn components where needed)
 - [ ] Next → Vite + TanStack Router; the two public palette pages get their meta/OG tags from Hono
 - [ ] Drizzle, shared auth (keep passkeys)
 - [ ] Template layout, CI
@@ -148,7 +148,7 @@ Per app: shared auth + ui → Hono API, routes moved one by one with request and
 
 ### SourceCheck
 
-- [ ] `ui`, `config`, api-kit schemas; `api/` functions → one Hono app
+- [ ] `tokens`, `config`, api-kit schemas; `api/` functions → one Hono app
 - [ ] Add tests for scoring and assessment parsing
 
 ## Phase 4 — contracts between apps
