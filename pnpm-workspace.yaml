@@ -9,8 +9,15 @@ catalog:
   "@changesets/cli": ^3.2.0
   "@hono/zod-openapi": ^1.6.4
   "@scalar/hono-api-reference": ^0.12.0
+  "@electric-sql/pglite": ^0.6.3
+  "@electric-sql/pglite-socket": ^0.3.4
   "@types/node": ^26.6.12
+  "@types/pg": ^8.23.1
+  "@vercel/functions": ^4.0.0
+  drizzle-kit: ^0.31.11
+  drizzle-orm: ^0.45.4
   hono: ^5.0.3
+  pg: ^8.23.1
   turbo: ^2.11.0
   typescript: ^7.0.2
   vitest: ^5.1.2
@@ -18,3 +25,7 @@ catalog:
 
 # Supply chain: don't install a version published less than a day ago (minutes).
 minimumReleaseAge: 1440
+
+# Install scripts are blocked unless listed. esbuild (via drizzle-kit) fetches its binary.
+allowBuilds:
+  esbuild: true

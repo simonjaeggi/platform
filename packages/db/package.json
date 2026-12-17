@@ -1,0 +1,59 @@
+{
+  "name": "@bottomstearablesesameremover/db",
+  "version": "0.1.0",
+  "description": "Drizzle on Postgres: one way to open the database (pg pool in production, PGlite in development and tests), per-user row-level security, soft deletes.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simonjaeggi/platform.git",
+    "directory": "packages/db"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vercel/functions": "catalog:"
+  },
+  "peerDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "drizzle-orm": "^0.45.0",
+    "pg": "^8.16.0"
+  },
+  "peerDependenciesMeta": {
+    "@electric-sql/pglite": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@bottomstearablesesameremover/config": "workspace:*",
+    "@electric-sql/pglite": "catalog:",
+    "@electric-sql/pglite-socket": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "drizzle-kit": "catalog:",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
