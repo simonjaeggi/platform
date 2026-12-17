@@ -88,10 +88,10 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 ## Phase 2 — shared packages
 
 - [ ] `auth`: merge Collaborate's and Tasks' `auth.ts` / `signin.ts` / `oidc.ts` into `createAuth()`; Collaborate's `api-auth.ts` (bearer introspection)
-- [ ] `tokens/shadcn.css`: palette → shadcn variables (`--background`, `--primary`, …, from Collaborate's `globals.css`); template gets `components.json` so `shadcn add` works there
+- [x] `tokens/shadcn.css`: palette → shadcn variables (`--background`, `--primary`, …, from Collaborate's `globals.css`); template gets `components.json` so `shadcn add` works there
   - [x] `shadcn.css` (ink as primary, chart-1…5), plus font stacks and radius scale in `tailwind.css`, `dark:` on
         `data-mode`; 11 tests. Template: `components.json`, `@/` alias, Button/Input/Textarea via the CLI (light/dark checked)
-  - [ ] tokens 0.2.0 released (Version Packages PR); template on `^0.2.0`
+  - [x] tokens 0.2.0 released by CI (Version Packages PR #6, provenance, tag and GitHub release); template on `^0.2.0`
 - [x] `tokens`: committed palette CSS + `tokens:pull` from Design's v1 API
   - [x] Package with 9 tests: `palettes.css` (rules identical to Design's), `tailwind.css`, data, `themeScript()` (the
         one Tasks and Collaborate each had); the template uses it (tested from a packed tarball, light/dark/switching)
