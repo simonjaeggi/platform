@@ -24,6 +24,24 @@ describe("palettes", () => {
     for (const t of TOKENS) expect(tailwind).toContain(`--color-${cssVar(t).slice(2)}: var(${cssVar(t)});`);
   });
 
+  it("defines the font stacks and the radius scale", () => {
+    const tailwind = readFileSync(new URL("../tailwind.css", import.meta.url), "utf8");
+    expect(tailwind).toMatch(/--font-sans:[^;]*sans-serif/);
+    expect(tailwind).toMatch(/--font-mono:[^;]*monospace;/);
+    expect(tailwind).toContain("--radius: 0.625rem;");
+    for (const size of ["sm", "md", "lg", "xl"]) expect(tailwind).toContain(`--radius-${size}:`);
+  });
+
+  it("maps every shadcn colour onto a palette variable", () => {
+    const shadcn = readFileSync(new URL("../shadcn.css", import.meta.url), "utf8");
+    const palette = new Set<string>(TOKENS.map((t) => cssVar(t)));
+    const own = new Set([...shadcn.matchAll(/^\s+(--[a-z0-9-]+):/gm)].map((m) => m[1]));
+    for (const [, name, value] of shadcn.matchAll(/^\s+(--[a-z0-9-]+): var\((--[a-z0-9-]+)\);$/gm))
+      expect(palette.has(value as string) || own.has(value as string), `${name} → ${value}`).toBe(true);
+    for (const name of ["--background", "--foreground", "--primary", "--destructive", "--border", "--ring"])
+      expect(own.has(name)).toBe(true);
+  });
+
   it("writes a rule per palette and mode, and the default without attributes", () => {
     const css = paletteCss(palettes);
     const tasks = palettes.find((p) => p.id === "tasks");

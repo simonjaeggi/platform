@@ -1,0 +1,73 @@
+/*
+ * shadcn/ui's colour names, mapped onto the palette. Import after palettes.css and tailwind.css:
+ *
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "@bottomstearablesesameremover/tokens/palettes.css";
+ *   @import "@bottomstearablesesameremover/tokens/tailwind.css";
+ *   @import "@bottomstearablesesameremover/tokens/shadcn.css";
+ *
+ * Ink is the primary colour. An app with another look overrides the shadcn names after the import, e.g.
+ * :root { --primary: var(--purple); --primary-foreground: var(--on-purple); --ring: var(--purple); }
+ * Fonts and the radius scale come from tailwind.css.
+ *
+ * One name changes meaning: with this file, `muted` is shadcn's muted background (the palette's hover), so grey text is
+ * `text-muted-foreground`. The palette's own --muted variable is untouched.
+ */
+:root {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--field);
+  --card-foreground: var(--ink);
+  --popover: var(--field);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--bg);
+  --secondary: var(--hover);
+  --secondary-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --accent: var(--hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--muted);
+  --chart-1: var(--purple);
+  --chart-2: var(--green);
+  --chart-3: var(--amber);
+  --chart-4: var(--red);
+  --chart-5: var(--muted);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--hover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
