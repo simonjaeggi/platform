@@ -88,6 +88,12 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 ## Phase 2 — shared packages
 
 - [ ] `auth`: merge Collaborate's and Tasks' `auth.ts` / `signin.ts` / `oidc.ts` into `createAuth()`; Collaborate's `api-auth.ts` (bearer introspection)
+  - [x] Package with 14 tests (emailed-code sign-in end to end on PGlite, redirect to the provider with PKCE and role
+        scope, bearer introspection with cache, schema checked against Better Auth's); dev sign-in is email codes only
+        (Tasks' dev password goes), required role and provider sign-out included, Better Auth telemetry off
+  - [ ] 0.1.0 published (by hand, then approved), trusted publisher set
+  - [x] Template: full sign-in (login page, per-user notes with RLS, v1 takes bearer tokens); on the packed tarball
+        until 0.1.0 is public, then `^0.1.0`
 - [x] `tokens/shadcn.css`: palette → shadcn variables (`--background`, `--primary`, …, from Collaborate's `globals.css`); template gets `components.json` so `shadcn add` works there
   - [x] `shadcn.css` (ink as primary, chart-1…5), plus font stacks and radius scale in `tailwind.css`, `dark:` on
         `data-mode`; 11 tests. Template: `components.json`, `@/` alias, Button/Input/Textarea via the CLI (light/dark checked)
@@ -118,7 +124,7 @@ Per app: shared auth + `tokens` (shadcn components stay in the app) → Hono API
 - [ ] `/api/v1/palettes` and the palette CSS as a versioned, documented contract (then point `tokens`' `scripts/pull.ts` there)
 - [ ] Tailwind + `tokens` (+ shadcn components where needed)
 - [ ] Next → Vite + TanStack Router; the two public palette pages get their meta/OG tags from Hono
-- [ ] Drizzle, shared auth (keep passkeys)
+- [ ] Drizzle, shared auth: sign-in through ZITADEL (its own passkeys and editor account go; passkeys can be enabled in ZITADEL)
 - [ ] Template layout, CI
 - [ ] First Vercel deploy of the template's `.vercel/output` setup (routing, `nodejs26.x`, function handler; only
       tested locally so far) with Neon; fix anything in app-template too

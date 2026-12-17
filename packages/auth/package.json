@@ -1,0 +1,53 @@
+{
+  "name": "@bottomstearablesesameremover/auth",
+  "version": "0.1.0",
+  "description": "Sign-in for every app: Better Auth with single sign-on through an OpenID Connect provider (ZITADEL), emailed codes in development, Hono middleware for sessions and bearer tokens.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simonjaeggi/platform.git",
+    "directory": "packages/auth"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "better-auth": "^1.7.25",
+    "drizzle-orm": "^0.45.0",
+    "hono": "^5.0.0",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@bottomstearablesesameremover/config": "workspace:*",
+    "@electric-sql/pglite": "catalog:",
+    "@types/node": "catalog:",
+    "better-auth": "catalog:",
+    "drizzle-kit": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}
