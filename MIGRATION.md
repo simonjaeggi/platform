@@ -120,15 +120,22 @@ Per app: shared auth + `tokens` (shadcn components stay in the app) → Hono API
 
 ### design
 
-- [ ] zod for every route (replace hand-written `parsePalette`)
-- [ ] `/api/v1/palettes` and the palette CSS as a versioned, documented contract (then point `tokens`' `scripts/pull.ts` there)
-- [ ] Tailwind + `tokens` (+ shadcn components where needed)
-- [ ] Next → Vite + TanStack Router; the two public palette pages get their meta/OG tags from Hono
-- [ ] Drizzle, shared auth: sign-in through ZITADEL (its own passkeys and editor account go; passkeys can be enabled in ZITADEL)
-- [ ] Template layout, CI
+A clean new version rather than a step-by-step move (decided 2026-12-18): old addresses, data and passkeys aren't kept.
+Built on the local branch `rebuild`, not pushed yet.
+
+- [x] zod for every route
+- [x] `/api/v1/palettes`, `/api/v1/palettes.css` and `/api/v1/icons/<file>.svg` as a versioned, documented contract
+- [x] Tailwind + `tokens` + shadcn components
+- [x] Next → Vite + TanStack Router (page titles in the browser; the old site had no OG tags either)
+- [x] Drizzle, shared auth: sign-in through ZITADEL with the role `editor`; a fresh database with the eight palettes
+- [x] Template layout, CI workflow
+- [x] `unslop` on the new screens (light and dark)
+- [ ] ZITADEL: project with the role `editor`, web app, settings in Vercel
+- [ ] New Neon database (the old one has tables of the same names; previews share it with production today)
 - [ ] First Vercel deploy of the template's `.vercel/output` setup (routing, `nodejs26.x`, function handler; only
-      tested locally so far) with Neon; fix anything in app-template too
-- [ ] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
+      tested locally so far); fix anything in app-template too
+- [ ] With the go-live, switch what uses the old addresses: Tasks, Collaborate, SourceCheck, jaeggisimon-ch, and
+      `tokens`' `scripts/pull.ts`
 
 ### timeline
 
