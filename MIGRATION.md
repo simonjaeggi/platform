@@ -92,9 +92,8 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
         scope, bearer introspection with cache, schema checked against Better Auth's); dev sign-in is email codes only
         (Tasks' dev password goes), required role and provider sign-out included, Better Auth telemetry off
   - [x] 0.1.0 published (by hand, then approved), trusted publisher set
-  - [ ] 0.1.1 released by CI (middleware takes the app's env type; the template needs it)
-  - [x] Template: full sign-in (login page, per-user notes with RLS, v1 takes bearer tokens); pushed once
-        0.1.1 is public, on `^0.1.1`
+  - [x] 0.1.1 released by CI (middleware takes the app's env type; the template needs it)
+  - [x] Template: full sign-in (login page, per-user notes with RLS, v1 takes bearer tokens); on `^0.1.1`
 - [x] `tokens/shadcn.css`: palette → shadcn variables (`--background`, `--primary`, …, from Collaborate's `globals.css`); template gets `components.json` so `shadcn add` works there
   - [x] `shadcn.css` (ink as primary, chart-1…5), plus font stacks and radius scale in `tailwind.css`, `dark:` on
         `data-mode`; 11 tests. Template: `components.json`, `@/` alias, Button/Input/Textarea via the CLI (light/dark checked)
