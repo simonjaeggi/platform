@@ -6,7 +6,7 @@ export const palettes: readonly Palette[] = [
     id: "tasks",
     name: "Tasks",
     note: "the original look",
-    version: 2,
+    version: 1,
     light: {
       bg: "#faf9f7",
       ink: "#1f1d26",
@@ -44,7 +44,7 @@ export const palettes: readonly Palette[] = [
     id: "navy",
     name: "Navy",
     note: "the app icon: cream on deep navy",
-    version: 2,
+    version: 1,
     light: {
       bg: "#f6f1e7",
       ink: "#13213f",
@@ -82,7 +82,7 @@ export const palettes: readonly Palette[] = [
     id: "minimal",
     name: "Minimal",
     note: "neutral greys, quiet accents",
-    version: 2,
+    version: 1,
     light: {
       bg: "#ffffff",
       ink: "#222222",
@@ -120,7 +120,7 @@ export const palettes: readonly Palette[] = [
     id: "catppuccin",
     name: "Catppuccin",
     note: "Latte and Mocha, soft pastels",
-    version: 2,
+    version: 1,
     light: {
       bg: "#eff1f5",
       ink: "#4c4f69",
@@ -158,7 +158,7 @@ export const palettes: readonly Palette[] = [
     id: "nord",
     name: "Nord",
     note: "arctic blues, Snow Storm and Polar Night",
-    version: 2,
+    version: 1,
     light: {
       bg: "#eceff4",
       ink: "#2e3440",
@@ -196,7 +196,7 @@ export const palettes: readonly Palette[] = [
     id: "gruvbox",
     name: "Gruvbox",
     note: "warm and retro",
-    version: 2,
+    version: 1,
     light: {
       bg: "#fbf1c7",
       ink: "#3c3836",
@@ -234,7 +234,7 @@ export const palettes: readonly Palette[] = [
     id: "rose-pine",
     name: "Rosé Pine",
     note: "Dawn and Main, muted and cosy",
-    version: 2,
+    version: 1,
     light: {
       bg: "#faf4ed",
       ink: "#575279",
@@ -272,7 +272,7 @@ export const palettes: readonly Palette[] = [
     id: "techy",
     name: "Techy",
     note: "monospace grey with a blue caret",
-    version: 3,
+    version: 1,
     light: {
       bg: "#f2f3f0",
       ink: "#1c2230",

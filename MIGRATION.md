@@ -102,7 +102,7 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
   - [x] Package with 9 tests: `palettes.css` (rules identical to Design's), `tailwind.css`, data, `themeScript()` (the
         one Tasks and Collaborate each had); the template uses it (tested from a packed tarball, light/dark/switching)
   - [x] 0.1.0 published (by hand, then approved), trusted publisher set; template on `^0.1.0`
-  - Pulls from Design's current `/api/palettes`; point `scripts/pull.ts` at `/api/v1/…` when Design moves there
+  - Pulls from Design's `/api/v1/palettes`
 - [x] `api-kit`: `createApp()`, common schemas from Collaborate's `schemas.ts`, `{ error, issues }` + zod default hook, v1 router + Scalar docs, CORS, rate limit, request id, env schema helper (from timeline's `env-validation.ts`)
   - [x] Package with 19 tests; the template uses it (tested from a packed tarball, against Postgres)
   - [x] 0.1.0 published (by hand, then approved: npm stages a first publish until you confirm it); template on
@@ -121,7 +121,7 @@ Per app: shared auth + `tokens` (shadcn components stay in the app) → Hono API
 ### design
 
 A clean new version rather than a step-by-step move (decided 2026-12-18): old addresses, data and passkeys aren't kept.
-Built on the local branch `rebuild`, not pushed yet.
+Live since 2026-12-18.
 
 - [x] zod for every route
 - [x] `/api/v1/palettes`, `/api/v1/palettes.css` and `/api/v1/icons/<file>.svg` as a versioned, documented contract
@@ -130,12 +130,12 @@ Built on the local branch `rebuild`, not pushed yet.
 - [x] Drizzle, shared auth: sign-in through ZITADEL with the role `editor`; a fresh database with the eight palettes
 - [x] Template layout, CI workflow
 - [x] `unslop` on the new screens (light and dark)
-- [ ] ZITADEL: project with the role `editor`, web app, settings in Vercel
-- [ ] New Neon database (the old one has tables of the same names; previews share it with production today)
-- [ ] First Vercel deploy of the template's `.vercel/output` setup (routing, `nodejs26.x`, function handler; only
-      tested locally so far); fix anything in app-template too
-- [ ] With the go-live, switch what uses the old addresses: Tasks, Collaborate, SourceCheck, jaeggisimon-ch, and
-      `tokens`' `scripts/pull.ts`
+- [x] ZITADEL: project with the role `editor`, web app, settings in Vercel
+- [ ] Sign in on the live site once and save a palette (confirms the `editor` role arrives)
+- [x] New Neon database (`neon-design-v3`)
+- [ ] Delete the old databases `neon-design` and `neon-design-v2` once nothing needs rolling back
+- [x] First Vercel deploy of the template's `.vercel/output` setup: worked unchanged, nothing to fix in app-template
+- [x] Tasks, Collaborate, SourceCheck, jaeggisimon-ch and `tokens`' `scripts/pull.ts` use the v1 addresses
 
 ### timeline
 

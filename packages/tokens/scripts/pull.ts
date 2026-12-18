@@ -18,21 +18,13 @@ const PaletteSchema = z.object({
   light: TokensSchema,
   dark: TokensSchema,
 });
-const ListSchema = z.array(z.object({ id: z.string() }));
+const ListSchema = z.object({ palettes: z.array(PaletteSchema).min(1) });
 
-async function get(path: string): Promise<unknown> {
-  const res = await fetch(`${DESIGN}${path}`);
-  if (!res.ok) throw new Error(`${path}: Design answered ${res.status}.`);
-  return res.json();
-}
-
-const list = ListSchema.parse(await get("/api/palettes"));
-const palettes: Palette[] = [];
-for (const { id } of list) {
-  const parsed = PaletteSchema.safeParse(await get(`/api/palettes/${encodeURIComponent(id)}.json`));
-  if (!parsed.success) throw new Error(`Palette "${id}" is invalid:\n${z.prettifyError(parsed.error)}`);
-  palettes.push(parsed.data);
-}
+const res = await fetch(`${DESIGN}/api/v1/palettes`);
+if (!res.ok) throw new Error(`Design answered ${res.status}.`);
+const parsed = ListSchema.safeParse(await res.json());
+if (!parsed.success) throw new Error(`Design's palettes are invalid:\n${z.prettifyError(parsed.error)}`);
+const palettes: Palette[] = parsed.data.palettes;
 
 const root = new URL("..", import.meta.url);
 writeFileSync(
