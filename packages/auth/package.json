@@ -1,6 +1,6 @@
 {
   "name": "@bottomstearablesesameremover/auth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sign-in for every app: Better Auth with single sign-on through an OpenID Connect provider (ZITADEL), emailed codes in development, Hono middleware for sessions and bearer tokens.",
   "license": "MIT",
   "type": "module",

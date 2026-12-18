@@ -1,5 +1,11 @@
 # @bottomstearablesesameremover/auth
 
+## 0.1.1
+
+### Patch Changes
+
+- 04f3408: `session()`, `requireUser()` and `bearer()` accept the app's own Hono env type, so they can be called from inside an app's middleware (`requireUser<AppEnv>()`).
+
 ## 0.1.0
 
 ### Minor Changes
