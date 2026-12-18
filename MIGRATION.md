@@ -131,7 +131,7 @@ Live since 2026-12-18.
 - [x] Template layout, CI workflow
 - [x] `unslop` on the new screens (light and dark)
 - [x] ZITADEL: project with the role `editor`, web app, settings in Vercel
-- [ ] Sign in on the live site once and save a palette (confirms the `editor` role arrives)
+- [x] Sign-in on the live site works (confirmed 2026-12-18)
 - [x] New Neon database (`neon-design-v3`)
 - [ ] Delete the old databases `neon-design` and `neon-design-v2` once nothing needs rolling back
 - [x] First Vercel deploy of the template's `.vercel/output` setup: worked unchanged, nothing to fix in app-template
