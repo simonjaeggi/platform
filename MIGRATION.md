@@ -139,12 +139,15 @@ Live since 2026-12-18.
 
 ### timeline
 
-- [ ] Merge timeline-frontend and timeline-backend into one repo (history of both)
-- [ ] Backend's Hono app serves API and app; React Router pages → TanStack Router
-- [ ] Drop CORS / cross-site cookie / proxy setup
-- [ ] Google sign-in → ZITADEL via shared auth
-- [ ] Template layout, CI; archive the old repos
-- [ ] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
+- [x] Merge timeline-frontend and timeline-backend into one repo (history of both): `~/temp/timeline`, branch `rebuild`
+- [x] Hono app serves API and pages; React Router pages → TanStack Router; routes with request and response schemas
+- [x] Drop CORS / cross-site cookie / proxy setup
+- [x] Google sign-in → shared auth (ZITADEL in production); groups with owners, editors, viewers and one-time codes
+- [x] Template layout, CI file, 54 tests, docs
+- [x] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
+- [ ] GitHub repo, CI green
+- [ ] You: ZITADEL project and web app, Neon database through Vercel; then deploy and try signing in
+- [ ] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
 ### Tasks
 
