@@ -145,19 +145,28 @@ Live since 2026-12-18.
 - [x] Google sign-in → shared auth (ZITADEL in production); groups with owners, editors, viewers and one-time codes
 - [x] Template layout, CI file, 54 tests, docs
 - [x] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
-- [ ] GitHub repo, CI green
+- [x] GitHub repo, CI green (pull request #1, `rebuild` → `main`)
+- [ ] You: merge pull request #1
 - [ ] You: ZITADEL project and web app, Neon database through Vercel; then deploy and try signing in
 - [ ] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
 ### Tasks
 
-- [ ] Check Vercel for projects connected to the repo; disconnect or delete the old single-user project
-- [ ] Remove `MULTI_USER_PROJECT` / `ignoreCommand`
-- [ ] Drizzle with existing RLS (`withUser()` from `db`)
-- [ ] Schemas for `state`, `calendar`, `sources`
-- [ ] Next → Vite + TanStack Router (10 pages); Serwist → `vite-plugin-pwa`; `proxy.ts` → Hono middleware
-- [ ] Template layout, CI
-- [ ] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
+Live app with real data, so addresses, sessions, encryption, calendar links and installed phones carry on. Rebuilt on the
+local branch `rebuild` (v0.17.0), not pushed.
+
+- [ ] You: check Vercel for projects connected to the repo; disconnect or delete the old single-user project
+- [x] Remove `MULTI_USER_PROJECT` / `ignoreCommand` from the code
+- [x] Drizzle with existing RLS (`withUser()` from `db`); the first migration only adds what's missing, so it fits the live
+      database and an empty one
+- [x] Schemas for every route, typed client
+- [x] Next → Vite + TanStack Router; Serwist → `vite-plugin-pwa` (a file at the old address moves installed phones over);
+      `proxy.ts` → Hono middleware
+- [x] Template layout, CI file, 102 tests
+- [x] `unslop` on the migrated screens (light and dark), checked in the browser and offline
+- [ ] Try the migration on a Neon branch of the live database: the tests use a hand-written copy of its tables
+- [ ] Push, CI green, try signing in on a preview
+- [ ] You: Vercel settings (framework, Node 26, remove `MULTI_USER_PROJECT`), Neon backup, then go live
 
 ### Collaborate
 
