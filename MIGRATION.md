@@ -134,7 +134,7 @@ Live since 2026-12-18.
 - [x] ZITADEL: project with the role `editor`, web app, settings in Vercel
 - [x] Sign-in on the live site works (confirmed 2026-12-18)
 - [x] New Neon database (`neon-design-v3`)
-- [ ] Delete the old databases `neon-design` and `neon-design-v2` once nothing needs rolling back
+- [x] Delete the old databases `neon-design` and `neon-design-v2` (2026-12-20)
 - [x] First Vercel deploy of the template's `.vercel/output` setup: worked unchanged, nothing to fix in app-template
 - [x] Tasks, Collaborate, SourceCheck, jaeggisimon-ch and `tokens`' `scripts/pull.ts` use the v1 addresses
 
@@ -156,6 +156,7 @@ Live since 2026-12-18.
 - [x] Redeployed 2026-12-20: live on `timeline.jaeggisimon.ch`, migrations run, ZITADEL accepts sign-in and sign-out
 - [ ] You: sign in there once
 - [x] Previews share the live `DATABASE_URL`: let only `main` deploy (`vercel.json`, as in Collaborate)
+- [ ] Own icon from Design ("tl", wine): local branch `icon-from-design`, not live
 - [x] Groups failed to load on Neon (no right to switch to `app_rls`): fixed with `0002_rls_role_set`, pull request #2
 - [x] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
@@ -179,7 +180,7 @@ live since 2026-12-20 (v0.17.0, PR #1).
 - [x] Tried live by the user: everything works (2026-12-20)
 - [ ] Previews are off (`vercel.json`: only `main` deploys) because Preview shares the live `DATABASE_URL`: give Preview
       its own (Neon branch `preview` exists) plus `OIDC_*` and `BETTER_AUTH_SECRET`, then allow them again
-- [ ] Delete the Neon branch `backup-before-rebuild` once nothing needs rolling back
+- [x] Delete the Neon branch `backup-before-rebuild` (2026-12-20)
 
 ### Collaborate
 
