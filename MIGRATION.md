@@ -214,8 +214,7 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
 
 - [x] Root `CLAUDE.md` in the template with the shared rules; per-app `CLAUDE.md` trimmed to what's specific (local
       commits)
-- [ ] Retire `~/temp/cop-server-nestjs`: every branch is on the server, but `people-gender.test.ts` has an uncommitted
-      change
+- [-] Retire `~/temp/cop-server-nestjs`: kept, as a starting point for a possible later map app (2026-12-20)
 - [ ] Archive old GitHub repos that were merged (timeline-backend)
 
 ## Phase 6 — a skill for future projects
