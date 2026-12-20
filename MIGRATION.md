@@ -139,9 +139,8 @@ Live since 2026-12-18.
 
 ### timeline
 
-- [ ] v1 (here and in app-template): the token check runs before CORS, so browsers of other apps get no CORS headers on a
-      401 and their preflights fail. Collaborate's `app.ts` does it the right way round
-
+- [x] v1 (here and in app-template): the token check runs behind CORS, so browsers of other apps can ask and read a 401
+      (local commits, not pushed)
 - [x] Merge timeline-frontend and timeline-backend into one repo (history of both): `~/temp/timeline`, branch `rebuild`
 - [x] Hono app serves API and pages; React Router pages → TanStack Router; routes with request and response schemas
 - [x] Drop CORS / cross-site cookie / proxy setup
@@ -177,21 +176,27 @@ live since 2026-12-20 (v0.17.0, PR #1).
 
 ### Collaborate
 
-- [x] Server on local branch `rebuild` (not pushed): raw SQL → Drizzle (38 routes), Hono with schemas, v1 spec generated;
-      109 tests, among them the old app's migrations as the live schema
-- [ ] Before it's pushed: check that Vercel's Preview doesn't share the live `DATABASE_URL`, as it did for Tasks
-- [ ] Home-made cache (`app/data.ts`) → TanStack Query
-- [ ] Routes → Hono one by one; v1 spec generated instead of hand-built `openapi.ts`
-- [ ] Next pages → TanStack Router (18 routes, mostly re-exports of client components)
-- [ ] Remove `@layer legacy` CSS
-- [ ] Template layout, CI
-- [ ] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
+On local branch `rebuild`, not pushed.
+
+- [x] Raw SQL → Drizzle, Hono with schemas (38 routes), v1 spec generated; 109 tests, among them the old app's migrations
+      as the live schema
+- [x] Vercel's Preview shares the live `DATABASE_URL`, so `vercel.json` lets only `main` deploy
+- [x] Home-made cache → TanStack Query; Next pages → TanStack Router; `@layer legacy` CSS gone
+- [x] Template layout, CI file
+- [x] `unslop` on the migrated screens (light and dark)
+- [ ] Neon: backup branch and a copy; try the migration on the copy
+- [ ] You: `VITE_DROPBOX_APP_KEY` in Vercel (same value as `NEXT_PUBLIC_DROPBOX_APP_KEY`), or Dropbox folders stop showing
+- [ ] Push, pull request, CI green, merge to `main` (deploys and migrates the live database)
+- [ ] Try it live: sign-in, a meeting, Tasks' connection to v1
 
 ### SourceCheck
 
-- [ ] `tokens`, `config`, api-kit schemas; `api/` functions → one Hono app
-- [ ] Add tests for scoring and assessment parsing
-- [ ] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
+On local branch `rebuild`, not pushed. No database and no accounts, so previews are safe.
+
+- [x] `tokens`, `config`, api-kit schemas; `api/` functions → one Hono app; typed client; template layout, CI file
+- [x] Tests: the old scripts on Vitest, new ones for scoring (87)
+- [x] `unslop` on the migrated screens (light and dark); lookup and one assessment tried in the browser
+- [ ] Push, pull request, try the preview, merge
 
 ## Phase 4 — contracts between apps
 
@@ -205,3 +210,15 @@ live since 2026-12-20 (v0.17.0, PR #1).
 - [ ] Root `CLAUDE.md` in the template with the shared rules; per-app `CLAUDE.md` trimmed to what's specific
 - [ ] Retire `~/temp/cop-server-nestjs` (stale duplicate of `cop/cop-server-nestjs`)
 - [ ] Archive old GitHub repos that were merged (timeline-backend)
+
+## Phase 6 — a skill for future projects
+
+- [ ] Build a skill that describes the whole stack and the best practices gathered in this migration, so a new project
+      starts right without rediscovering them:
+  - the stack and why (STACK-DECISIONS.md), the app layout, starting from `app-template`, what each package is for
+  - the rules: zod schemas on every route from day one, only `/api/v1` versioned, separate repos, shadcn copied per app
+  - the recipes: sign-in (ZITADEL in production, emailed codes in development), Drizzle with RLS and migrations as a
+    deploy step, Vercel and Neon setup (Preview never on the live database), PWA updates, tests on PGlite, CI
+  - the pitfalls met on the way (token check behind CORS, publishing a new package by hand first, …)
+  - `unslop` on the first screens
+  - tried out by creating a small app with it; details that change (versions, commands) link to the repos, not copied
