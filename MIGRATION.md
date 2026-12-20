@@ -170,7 +170,7 @@ live since 2026-12-20 (v0.17.0, PR #1).
 - [x] Migration tried on a Neon copy of the live database (every row the same, a second run changes nothing), and the new
       server on it
 - [x] Pushed, CI green, merged and live; live tasks unchanged after the migration, ZITADEL accepts the sign-in request
-- [ ] You: try it live (sign in, unlock, tasks, calendar link, sign out; a phone with the old version installed)
+- [x] Tried live by the user: everything works (2026-12-20)
 - [ ] Previews are off (`vercel.json`: only `main` deploys) because Preview shares the live `DATABASE_URL`: give Preview
       its own (Neon branch `preview` exists) plus `OIDC_*` and `BETTER_AUTH_SECRET`, then allow them again
 - [ ] Delete the Neon branch `backup-before-rebuild` once nothing needs rolling back
