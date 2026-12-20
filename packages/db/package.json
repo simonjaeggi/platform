@@ -1,6 +1,6 @@
 {
   "name": "@bottomstearablesesameremover/db",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drizzle on Postgres: one way to open the database (pg pool in production, PGlite in development and tests), per-user row-level security, soft deletes.",
   "license": "MIT",
   "type": "module",
