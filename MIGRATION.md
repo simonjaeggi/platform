@@ -148,13 +148,13 @@ Live since 2026-12-18.
 - [x] Template layout, CI file, 54 tests, docs
 - [x] Run `unslop` on the migrated screens (light and dark), before the app's migration counts as done
 - [x] GitHub repo, CI green (pull request #1, `rebuild` → `main`)
-- [ ] You: merge pull request #1
-- [ ] You: ZITADEL project and web app, Neon database through Vercel; then deploy and try signing in
 - [x] Merged to `main` (pull request #1, 2026-12-20); Vercel project `timeline` created, deploys `main`, domain
       `timeline.jaeggisimon.ch` added, `OIDC_ISSUER` set
-- [ ] You: Neon database through Vercel's integration, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `API_AUDIENCE`,
+- [x] You: Neon database through Vercel's integration, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `API_AUDIENCE`,
       `BETTER_AUTH_SECRET`, and the DNS record at Hostpoint; the first deployment failed for lack of a database
-- [ ] Redeploy and try sign-in
+- [x] Redeployed 2026-12-20: live on `timeline.jaeggisimon.ch`, migrations run, ZITADEL accepts sign-in and sign-out
+- [ ] You: sign in there once
+- [ ] Previews share the live `DATABASE_URL`: let only `main` deploy (`vercel.json`, as in Collaborate)
 - [ ] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
 ### Tasks
@@ -193,7 +193,7 @@ Live since 2026-12-20 (pull request #1). Rollback: the deployment of `bbce953`; 
 - [x] Neon: backup branch and a copy; try the migration on the copy
 - [x] You: `VITE_DROPBOX_APP_KEY` in Vercel (same value as `NEXT_PUBLIC_DROPBOX_APP_KEY`), or Dropbox folders stop showing
 - [x] Push, pull request, CI green, merge to `main` (deploys and migrates the live database)
-- [ ] Try it live: sign-in, a meeting, Tasks' connection to v1
+- [x] Tried live by the user (2026-12-20)
 
 ### SourceCheck
 
