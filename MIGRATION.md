@@ -154,7 +154,8 @@ Live since 2026-12-18.
       `BETTER_AUTH_SECRET`, and the DNS record at Hostpoint; the first deployment failed for lack of a database
 - [x] Redeployed 2026-12-20: live on `timeline.jaeggisimon.ch`, migrations run, ZITADEL accepts sign-in and sign-out
 - [ ] You: sign in there once
-- [ ] Previews share the live `DATABASE_URL`: let only `main` deploy (`vercel.json`, as in Collaborate)
+- [x] Previews share the live `DATABASE_URL`: let only `main` deploy (`vercel.json`, as in Collaborate)
+- [x] Groups failed to load on Neon (no right to switch to `app_rls`): fixed with `0002_rls_role_set`, pull request #2
 - [ ] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
 ### Tasks
@@ -230,7 +231,8 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
   - the rules: zod schemas on every route from day one, only `/api/v1` versioned, separate repos, shadcn copied per app
   - the recipes: sign-in (ZITADEL in production, emailed codes in development), Drizzle with RLS and migrations as a
     deploy step, Vercel and Neon setup (Preview never on the live database), PWA updates, tests on PGlite, CI
-  - the pitfalls met on the way (token check behind CORS, publishing a new package by hand first, …)
+  - the pitfalls met on the way (a role made in a migration needs an explicit grant to switch to it on Postgres 16+, and
+    superuser tests hide that; token check behind CORS, publishing a new package by hand first, …)
   - `unslop` on the first screens
   - tried out by creating a small app with it; details that change (versions, commands) link to the repos, not copied
   - icons and themes always come from Design; a theme may be reused, but an icon never repeats one a deployed app already
