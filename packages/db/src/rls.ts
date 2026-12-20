@@ -48,9 +48,11 @@ export function rlsRoleSql(role: string, tables: string[]): string {
 end $$;
 --> statement-breakpoint
 do $$ begin
-  -- granting twice is an error since Postgres 16, so only when missing
+  -- since Postgres 16, creating a role makes its creator a member who may not switch to it (set_option is false), so
+  -- being a member isn't enough: grant it unless switching is already allowed
   if not exists (select 1 from pg_auth_members m join pg_roles r on r.oid = m.roleid
-                 where r.rolname = '${r}' and m.member = (select oid from pg_roles where rolname = current_user)) then
+                 where r.rolname = '${r}' and m.set_option
+                   and m.member = (select oid from pg_roles where rolname = current_user)) then
     execute 'grant "${r}" to ' || quote_ident(current_user);
   end if;
 end $$;

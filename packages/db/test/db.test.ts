@@ -104,6 +104,17 @@ describe("row-level security", () => {
     expect(() => rlsRoleSql("ok", ["bad name"])).toThrow("Invalid table name");
   });
 
+  // The database above runs as a superuser, who may switch to any role; on Neon the app's user is an ordinary owner.
+  it("lets an ordinary database owner switch to the role", async () => {
+    const own = await openPglite({ schema });
+    await own.execute(sql.raw("create role deployer login createrole"));
+    await own.execute(sql.raw("grant all on schema public to deployer"));
+    await own.execute(sql.raw("set session authorization deployer"));
+    const migration = await migrationSql();
+    for (const s of [...migration, ...statements(rlsRoleSql(ROLE, ["notes"]))]) await own.execute(sql.raw(s));
+    expect(await withUser(own, "ann", (tx) => tx.select().from(notes), { role: ROLE })).toEqual([]);
+  });
+
   it("can run the role migration twice", async () => {
     for (const s of statements(rlsRoleSql(ROLE, ["notes"]))) await db.execute(sql.raw(s));
   });
