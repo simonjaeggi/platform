@@ -233,5 +233,5 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
   - the pitfalls met on the way (token check behind CORS, publishing a new package by hand first, …)
   - `unslop` on the first screens
   - tried out by creating a small app with it; details that change (versions, commands) link to the repos, not copied
-  - icons and themes always come from Design, and a new app never repeats exactly what an already deployed app uses: check
-    the existing apps first, then pick or add a different one in Design
+  - icons and themes always come from Design; a theme may be reused, but an icon never repeats one a deployed app already
+    has: check the existing apps first, then pick or add a different one in Design
