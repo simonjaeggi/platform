@@ -66,7 +66,7 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 ## Phase 1 — platform repo and template
 
 - [x] Decide public npm vs GitHub Packages → public npm
-- [ ] You: set up trusted publishing on npm for the platform repo (once it's on GitHub)
+- [x] You: set up trusted publishing on npm for the platform repo (db 0.1.1 was released that way)
 - [x] Local repo `~/temp/platform`: pnpm 12 workspace with catalog, Turborepo, Changesets (public access), Node 26 (`.nvmrc`, `engines`), `minimumReleaseAge` 1 day
 - [x] `@bottomstearablesesameremover/config`: `tsconfig.base/node/library/vite.json`, `biome.shared.json`; fixtures in `test/` type-check under TS 7
 - [x] TS 7.0.2 everywhere so far, no fallback needed
@@ -141,7 +141,7 @@ Live since 2026-12-18.
 ### timeline
 
 - [x] v1 (here and in app-template): the token check runs behind CORS, so browsers of other apps can ask and read a 401
-      (local commits, not pushed)
+      (both pushed)
 - [x] Merge timeline-frontend and timeline-backend into one repo (history of both): `~/temp/timeline`, branch `rebuild`
 - [x] Hono app serves API and pages; React Router pages → TanStack Router; routes with request and response schemas
 - [x] Drop CORS / cross-site cookie / proxy setup
@@ -200,12 +200,14 @@ Live since 2026-12-20 (pull request #1). Rollback: the deployment of `bbce953`; 
 
 ### SourceCheck
 
-On local branch `rebuild`, not pushed. No database and no accounts, so previews are safe.
+Live since 2026-12-20. No database and no accounts, so previews are safe.
 
 - [x] `tokens`, `config`, api-kit schemas; `api/` functions → one Hono app; typed client; template layout, CI file
 - [x] Tests: the old scripts on Vitest, new ones for scoring (87)
 - [x] `unslop` on the migrated screens (light and dark); lookup and one assessment tried in the browser
-- [ ] Push, pull request, try the preview, merge
+- [x] Tried on the built server: tour, text and BibTeX input, all examples, add and edit details, AI assessments, Compare,
+      every Advanced view, exports, a test run, Combine, search, themes, phone width
+- [x] Pull request #3 merged, live; back: deployment `dpl_9xbjMjxYaSfd9WGHGVjxGVDYNgFr`
 
 ## Phase 4 — contracts between apps
 
@@ -213,9 +215,8 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
       have no public API)
 - [x] CI fails on an outdated spec and, on pull requests, on breaking changes (oasdiff); Collaborate's is live
 - [x] Collaborate's rebuilt v1 compared with the live one: same addresses, fields and error codes
-- [x] Tasks calls Collaborate's v1 through `openapi-fetch`, typed by its spec (`pnpm api:collaborate`); local branch
-      `typed-collaborate-client`, 110 tests
-- [ ] Push and merge that branch, once Collaborate's rebuild is live; then run `pnpm api:collaborate` once
+- [x] Tasks calls Collaborate's v1 through `openapi-fetch`, typed by its spec (`pnpm api:collaborate`), 110 tests
+- [x] Merged and live (pull request #2); the types match Collaborate's published spec
 - [-] The same for Design's v1: apps get its palettes through `tokens`, so none of them calls it
 
 ## Phase 5 — clean up
@@ -228,8 +229,9 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
 ## Phase 6 — a skill for future projects
 
 - [x] Written: `~/.claude/skills/new-web-app` (2026-12-20); tried on a small plant app: types, lint, 7 tests, build
-- [ ] Still to try: that app in the browser, the `unslop` step, and going live with a real app
-- [ ] Release the fixed `db` package and push the template (both have the role fix, local commits)
+- [x] That app tried in the browser: sign-in, add, water, remove, reload, dark, phone width
+- [x] `db` 0.1.1 released with the role fix, template on it and pushed
+- [ ] With the first real app: the `unslop` step and going live
 - [x] Build a skill that describes the whole stack and the best practices gathered in this migration, so a new project
       starts right without rediscovering them:
   - the stack and why (STACK-DECISIONS.md), the app layout, starting from `app-template`, what each package is for
