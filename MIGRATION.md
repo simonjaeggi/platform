@@ -150,6 +150,11 @@ Live since 2026-12-18.
 - [x] GitHub repo, CI green (pull request #1, `rebuild` → `main`)
 - [ ] You: merge pull request #1
 - [ ] You: ZITADEL project and web app, Neon database through Vercel; then deploy and try signing in
+- [x] Merged to `main` (pull request #1, 2026-12-20); Vercel project `timeline` created, deploys `main`, domain
+      `timeline.jaeggisimon.ch` added, `OIDC_ISSUER` set
+- [ ] You: Neon database through Vercel's integration, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `API_AUDIENCE`,
+      `BETTER_AUTH_SECRET`, and the DNS record at Hostpoint; the first deployment failed for lack of a database
+- [ ] Redeploy and try sign-in
 - [ ] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
 ### Tasks
@@ -176,7 +181,8 @@ live since 2026-12-20 (v0.17.0, PR #1).
 
 ### Collaborate
 
-On local branch `rebuild`, not pushed.
+Live since 2026-12-20 (pull request #1). Rollback: the deployment of `bbce953`; data as of before: Neon branch
+`backup-before-rebuild`.
 
 - [x] Raw SQL → Drizzle, Hono with schemas (38 routes), v1 spec generated; 109 tests, among them the old app's migrations
       as the live schema
@@ -184,9 +190,9 @@ On local branch `rebuild`, not pushed.
 - [x] Home-made cache → TanStack Query; Next pages → TanStack Router; `@layer legacy` CSS gone
 - [x] Template layout, CI file
 - [x] `unslop` on the migrated screens (light and dark)
-- [ ] Neon: backup branch and a copy; try the migration on the copy
-- [ ] You: `VITE_DROPBOX_APP_KEY` in Vercel (same value as `NEXT_PUBLIC_DROPBOX_APP_KEY`), or Dropbox folders stop showing
-- [ ] Push, pull request, CI green, merge to `main` (deploys and migrates the live database)
+- [x] Neon: backup branch and a copy; try the migration on the copy
+- [x] You: `VITE_DROPBOX_APP_KEY` in Vercel (same value as `NEXT_PUBLIC_DROPBOX_APP_KEY`), or Dropbox folders stop showing
+- [x] Push, pull request, CI green, merge to `main` (deploys and migrates the live database)
 - [ ] Try it live: sign-in, a meeting, Tasks' connection to v1
 
 ### SourceCheck
@@ -202,8 +208,7 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
 
 - [x] Every app with a v1 commits `openapi/v1.json`: app-template, design, timeline, Collaborate (Tasks and SourceCheck
       have no public API)
-- [x] CI fails on an outdated spec and, on pull requests, on breaking changes (oasdiff); Collaborate's is committed, not
-      pushed
+- [x] CI fails on an outdated spec and, on pull requests, on breaking changes (oasdiff); Collaborate's is live
 - [x] Collaborate's rebuilt v1 compared with the live one: same addresses, fields and error codes
 - [x] Tasks calls Collaborate's v1 through `openapi-fetch`, typed by its spec (`pnpm api:collaborate`); local branch
       `typed-collaborate-client`, 110 tests
