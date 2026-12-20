@@ -227,7 +227,10 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
 
 ## Phase 6 — a skill for future projects
 
-- [ ] Build a skill that describes the whole stack and the best practices gathered in this migration, so a new project
+- [x] Written: `~/.claude/skills/new-web-app` (2026-12-20); tried on a small plant app: types, lint, 7 tests, build
+- [ ] Still to try: that app in the browser, the `unslop` step, and going live with a real app
+- [ ] Release the fixed `db` package and push the template (both have the role fix, local commits)
+- [x] Build a skill that describes the whole stack and the best practices gathered in this migration, so a new project
       starts right without rediscovering them:
   - the stack and why (STACK-DECISIONS.md), the app layout, starting from `app-template`, what each package is for
   - the rules: zod schemas on every route from day one, only `/api/v1` versioned, separate repos, shadcn copied per app
