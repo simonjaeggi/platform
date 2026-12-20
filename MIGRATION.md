@@ -156,7 +156,7 @@ Live since 2026-12-18.
 - [x] Redeployed 2026-12-20: live on `timeline.jaeggisimon.ch`, migrations run, ZITADEL accepts sign-in and sign-out
 - [ ] You: sign in there once
 - [x] Previews share the live `DATABASE_URL`: let only `main` deploy (`vercel.json`, as in Collaborate)
-- [ ] Own icon from Design ("tl", wine): local branch `icon-from-design`, not live
+- [x] Own icon from Design ("tl", wine), live; on jaeggisimon.ch's app list in navy like the others
 - [x] Groups failed to load on Neon (no right to switch to `app_rls`): fixed with `0002_rls_role_set`, pull request #2
 - [x] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
