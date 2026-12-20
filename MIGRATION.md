@@ -200,15 +200,22 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
 
 ## Phase 4 — contracts between apps
 
-- [ ] Each app commits `openapi/v1.json`
-- [ ] oasdiff in CI fails on breaking changes outside a new version
-- [ ] Tasks consumes Collaborate's v1 through a generated `openapi-fetch` client
-- [ ] Apps consume Design's v1 the same way
+- [x] Every app with a v1 commits `openapi/v1.json`: app-template, design, timeline, Collaborate (Tasks and SourceCheck
+      have no public API)
+- [x] CI fails on an outdated spec and, on pull requests, on breaking changes (oasdiff); Collaborate's is committed, not
+      pushed
+- [x] Collaborate's rebuilt v1 compared with the live one: same addresses, fields and error codes
+- [x] Tasks calls Collaborate's v1 through `openapi-fetch`, typed by its spec (`pnpm api:collaborate`); local branch
+      `typed-collaborate-client`, 110 tests
+- [ ] Push and merge that branch, once Collaborate's rebuild is live; then run `pnpm api:collaborate` once
+- [-] The same for Design's v1: apps get its palettes through `tokens`, so none of them calls it
 
 ## Phase 5 — clean up
 
-- [ ] Root `CLAUDE.md` in the template with the shared rules; per-app `CLAUDE.md` trimmed to what's specific
-- [ ] Retire `~/temp/cop-server-nestjs` (stale duplicate of `cop/cop-server-nestjs`)
+- [x] Root `CLAUDE.md` in the template with the shared rules; per-app `CLAUDE.md` trimmed to what's specific (local
+      commits)
+- [ ] Retire `~/temp/cop-server-nestjs`: every branch is on the server, but `people-gender.test.ts` has an uncommitted
+      change
 - [ ] Archive old GitHub repos that were merged (timeline-backend)
 
 ## Phase 6 — a skill for future projects
