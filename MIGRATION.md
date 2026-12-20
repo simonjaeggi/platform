@@ -60,7 +60,8 @@ openapi/v1.json                 committed v1 spec (checked by oasdiff)
 - [x] Tasks: ignore `.claude/worktrees/` and `concept/ROADMAP.md`, commit `.claude/launch.json`, push (`d6b0fb9`)
 - [x] SourceCheck: typecheck + build, commit code changes and `scripts/check_run.py`, ignore `docs/`, push (`05fdd6e`)
 - [x] timeline-frontend: `git init`, first commit (`b4f1bed`), no remote yet
-- [ ] Decide on stale branches (Collaborate: board, projects-and-members, sessions-and-ui, speed-and-look, tasks, timeline; Tasks: claude/*, multi-user, single-user; timeline-backend: trusted-sources-client-ip; SourceCheck: design-changes)
+- [x] Stale branches deleted, locally and on GitHub (2026-12-20); all were fully in `main`. Left: Tasks' local
+      `claude/friendly-spence-319c14` (has a worktree)
 
 ## Phase 1 — platform repo and template
 
@@ -156,7 +157,7 @@ Live since 2026-12-18.
 - [ ] You: sign in there once
 - [x] Previews share the live `DATABASE_URL`: let only `main` deploy (`vercel.json`, as in Collaborate)
 - [x] Groups failed to load on Neon (no right to switch to `app_rls`): fixed with `0002_rls_role_set`, pull request #2
-- [ ] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
+- [x] Archive timeline-backend on GitHub (its branch `trusted-sources-client-ip` is obsolete: no proxy any more)
 
 ### Tasks
 
@@ -221,7 +222,7 @@ On local branch `rebuild`, not pushed. No database and no accounts, so previews 
 - [x] Root `CLAUDE.md` in the template with the shared rules; per-app `CLAUDE.md` trimmed to what's specific (local
       commits)
 - [-] Retire `~/temp/cop-server-nestjs`: kept, as a starting point for a possible later map app (2026-12-20)
-- [ ] Archive old GitHub repos that were merged (timeline-backend)
+- [x] Archive old GitHub repos that were merged (timeline-backend)
 
 ## Phase 6 — a skill for future projects
 
