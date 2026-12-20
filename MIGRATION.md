@@ -139,6 +139,9 @@ Live since 2026-12-18.
 
 ### timeline
 
+- [ ] v1 (here and in app-template): the token check runs before CORS, so browsers of other apps get no CORS headers on a
+      401 and their preflights fail. Collaborate's `app.ts` does it the right way round
+
 - [x] Merge timeline-frontend and timeline-backend into one repo (history of both): `~/temp/timeline`, branch `rebuild`
 - [x] Hono app serves API and pages; React Router pages → TanStack Router; routes with request and response schemas
 - [x] Drop CORS / cross-site cookie / proxy setup
@@ -153,9 +156,9 @@ Live since 2026-12-18.
 ### Tasks
 
 Live app with real data, so addresses, sessions, encryption, calendar links and installed phones carry on. Rebuilt on the
-local branch `rebuild` (v0.17.0), not pushed.
+live since 2026-12-20 (v0.17.0, PR #1).
 
-- [ ] You: check Vercel for projects connected to the repo; disconnect or delete the old single-user project
+- [x] Vercel has one project for the repo, `tasks`; the old single-user one is gone
 - [x] Remove `MULTI_USER_PROJECT` / `ignoreCommand` from the code
 - [x] Drizzle with existing RLS (`withUser()` from `db`); the first migration only adds what's missing, so it fits the live
       database and an empty one
@@ -164,13 +167,19 @@ local branch `rebuild` (v0.17.0), not pushed.
       `proxy.ts` → Hono middleware
 - [x] Template layout, CI file, 102 tests
 - [x] `unslop` on the migrated screens (light and dark), checked in the browser and offline
-- [ ] Try the migration on a Neon branch of the live database: the tests use a hand-written copy of its tables
-- [ ] Push, CI green, try signing in on a preview
-- [ ] You: Vercel settings (framework, Node 26, remove `MULTI_USER_PROJECT`), Neon backup, then go live
+- [x] Migration tried on a Neon copy of the live database (every row the same, a second run changes nothing), and the new
+      server on it
+- [x] Pushed, CI green, merged and live; live tasks unchanged after the migration, ZITADEL accepts the sign-in request
+- [ ] You: try it live (sign in, unlock, tasks, calendar link, sign out; a phone with the old version installed)
+- [ ] Previews are off (`vercel.json`: only `main` deploys) because Preview shares the live `DATABASE_URL`: give Preview
+      its own (Neon branch `preview` exists) plus `OIDC_*` and `BETTER_AUTH_SECRET`, then allow them again
+- [ ] Delete the Neon branch `backup-before-rebuild` once nothing needs rolling back
 
 ### Collaborate
 
-- [ ] Raw SQL → Drizzle (38 routes)
+- [x] Server on local branch `rebuild` (not pushed): raw SQL → Drizzle (38 routes), Hono with schemas, v1 spec generated;
+      109 tests, among them the old app's migrations as the live schema
+- [ ] Before it's pushed: check that Vercel's Preview doesn't share the live `DATABASE_URL`, as it did for Tasks
 - [ ] Home-made cache (`app/data.ts`) → TanStack Query
 - [ ] Routes → Hono one by one; v1 spec generated instead of hand-built `openapi.ts`
 - [ ] Next pages → TanStack Router (18 routes, mostly re-exports of client components)
