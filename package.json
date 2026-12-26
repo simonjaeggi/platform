@@ -3,9 +3,9 @@
   "private": true,
   "description": "Shared packages (@bottomstearablesesameremover/*) for all apps: config, ui, tokens, auth, api-kit, db.",
   "type": "module",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
-    "node": ">=26"
+    "node": ">=26.15.1"
   },
   "scripts": {
     "build": "turbo run build",
